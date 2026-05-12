@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>솔리데오 유튜브 라이브러리</title>
+    <style>
+        :root {
+            --yt-red: #FF0000;
+            --bg-color: #ffffff;
+            --list-bg: #f9f9f9;
+            --border-color: #eeeeee;
+        }
+        
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Pretendard', sans-serif; margin: 0; padding: 0; background-color: var(--bg-color); color: #0f0f0f; }
+
+        header { padding: 30px 20px; border-bottom: 1px solid var(--border-color); text-align: center; }
+        h1 { font-size: 1.4rem; margin: 0; }
+        p { font-size: 0.9rem; color: #606060; margin-top: 8px; }
+
+        .container { display: flex; flex-direction: column; padding-bottom: 50px; }
+
+        /* 재생목록 그룹 */
+        .playlist-group { border-bottom: 1px solid var(--border-color); }
+        
+        /* 레이아웃 수정: 제목 클릭과 화살표 클릭 영역 분리 */
+        .playlist-header { 
+            width: 100%; display: flex; align-items: stretch; background: none; border: none; padding: 0;
+        }
+        
+        /* 제목 링크 영역 */
+        .playlist-link { 
+            flex-grow: 1; padding: 20px; text-decoration: none; display: flex; flex-direction: column;
+            text-align: left;
+        }
+        .playlist-title { font-size: 1.1rem; font-weight: bold; color: #0f0f0f; line-height: 1.2; }
+        .playlist-count { font-size: 0.8rem; color: #606060; margin-top: 6px; }
+
+        /* 화살표(열고닫기) 버튼 영역 */
+        .toggle-btn { 
+            padding: 0 25px; background: none; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; border-left: 1px solid #f5f5f5;
+        }
+        .arrow-icon { transition: transform 0.3s ease; font-size: 14px; color: #606060; }
+
+        /* 영상 리스트 */
+        .video-list { 
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background-color: var(--list-bg);
+        }
+
+        .video-item { 
+            display: block; padding: 15px 25px; text-decoration: none; color: #0f0f0f; font-size: 0.95rem;
+            border-bottom: 1px solid #f0f0f0; display: flex; align-items: center;
+        }
+        .video-item::before { content: '▶'; font-size: 0.7rem; color: var(--yt-red); margin-right: 12px; }
+        .video-item:last-child { border-bottom: none; }
+
+        /* 아코디언 활성화 상태 */
+        .active .video-list { max-height: 1200px; }
+        .active .arrow-icon { transform: rotate(180deg); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>솔리데오 유튜브 라이브러리</h1>
+    <p>재생목록과 영상을 쉽게 찾아보세요.</p>
+</header>
+
+<div class="container">
+    
+    <!-- 재생목록 1 -->
+    <div class="playlist-group" id="pg1">
+        <div class="playlist-header">
+            <!-- 제목을 누르면 링크로 연결 -->
+            <a href="https://www.youtube.com/playlist?list=PLi7pTAMBy999zXB1h-oIxUAxKvvOlyHUj" class="playlist-link" target="_blank">
+                <span class="playlist-title">📁 내부공개</span>
+                
+            </a>
+            <!-- 화살표를 누르면 아래 리스트 열림 -->
+            <button class="toggle-btn" onclick="togglePlaylist('pg1')">
+                <div class="arrow-icon">▼</div>
+            </button>
+        </div>
+        <div class="video-list">
+            <a href="https://youtu.be/KDp0Tl_O1RM" class="video-item" target="_blank">가톨릭성가 037. 행복한 사람들</a>
+            <a href="https://youtu.be/EBaL3bCNAlU" class="video-item" target="_blank">가톨릭성가 094. 하늘은 이슬비처럼</a>
+            <a href="https://youtu.be/JIAT57xIh7g" class="video-item" target="_blank">가톨릭성가 126. 메시아의 수난</a>
+            <a href="https://youtu.be/dVl5iuEi3pY" class="video-item" target="_blank">가톨릭성가 173. Veni Jesu Amor Mi</a>
+            <a href="https://youtu.be/iXEaq0tJ72k" class="video-item" target="_blank">가톨릭성가 274. Ave Maria</a>
+            <a href="https://youtu.be/gN8CRkp99AU" class="video-item" target="_blank">가톨릭성가 461. 엠마우스</a>
+            <a href="https://youtu.be/RkQBW0s0RXI" class="video-item" target="_blank">가톨릭성가 503. 생명의 양식</a>
+            <a href="https://youtu.be/zbd04RhqaXw" class="video-item" target="_blank">누군가 널 위해 기도하네 - Lanny Wolfe</a>
+            <a href="https://youtu.be/NuUEgW-AmaU" class="video-item" target="_blank">사제축가 - 현덕</a>
+            <a href="https://youtu.be/fuM6yTz-hx4" class="video-item" target="_blank">십자가 바라보며 - Arr. by Felix Meldelssohn Barholdy</a>
+            <a href="https://youtu.be/BtfCU7EGtJI" class="video-item" target="_blank">원해 - 박지훈작곡</a>
+            <a href="https://youtu.be/XE5HdIYoiBk" class="video-item" target="_blank">주님 공현 대축일 영성체송 - 지형규 요한 S.J.</a>
+            <a href="https://youtu.be/Lp8t2Y40NP4" class="video-item" target="_blank">천사의 합창 - Ludwig van Beethoven</a>
+            <a href="https://youtu.be/BfU_9K7h6HQ" class="video-item" target="_blank">축복하노라 - 조은아작사 신상우작곡</a>
+            <a href="https://youtu.be/As8gUhNKI_s" class="video-item" target="_blank">Alleluia - Ralph Manuel</a>
+            <a href="https://youtu.be/BrayI_Yf5Tg" class="video-item" target="_blank">Ave Verum Corpus -  Karl Jenkins</a>
+            <a href="https://youtu.be/XQXMGoyOPNE" class="video-item" target="_blank">Away In a Manger</a>
+            <a href="https://youtu.be/aJ-BW-6zCCw" class="video-item" target="_blank">In The Bleak Midwinter - Harold Darke</a>
+            <a href="https://youtu.be/aUIbptaauss" class="video-item" target="_blank">Locus Iste - Anton Bruckner</a>
+            <a href="https://youtu.be/i3w2Ld_vHWc" class="video-item" target="_blank">O Rex Gloriae - Samuel Webbe</a>
+            <a href="https://youtu.be/BgRUbM_smCE" class="video-item" target="_blank">Salve Regina - Arr. Alejandro D. Consolacion II</a>
+            <a href="https://youtu.be/D-yj-CocWM4" class="video-item" target="_blank">Veni, veni Emmanuel - Arr. Zoltán Kodály</a>
+            <a href="https://youtu.be/9SDwXE4uUdQ" class="video-item" target="_blank">Were You There - Arr. by Norman Luboff</a>
+        </div>
+    </div>
+
+    <!-- 재생목록 2 -->
+    <div class="playlist-group" id="pg2">
+        <div class="playlist-header">
+            <a href="https://www.youtube.com/playlist?list=PLi7pTAMBy99835wbW4Dr7pLRymvgjm5tJ" class="playlist-link" target="_blank">
+                <span class="playlist-title">📁 연습 NWC</span>
+                
+            </a>
+            <button class="toggle-btn" onclick="togglePlaylist('pg2')">
+                <div class="arrow-icon">▼</div>
+            </button>
+        </div>
+        <div class="video-list">
+            <a href="https://youtu.be/LQKe9YQOD5s" class="video-item" target="_blank">If ye love me(Thomas Tallis) - Soprano</a>
+            <a href="https://youtu.be/k_jCG2UcXcE" class="video-item" target="_blank">If ye love me(Thomas Tallis) - Alto</a>
+            <a href="https://youtu.be/HAchRaVy0SQ" class="video-item" target="_blank">If ye love me(Thomas Tallis) - Tenor</a>
+            <a href="https://youtu.be/judBpw_Dc5k" class="video-item" target="_blank">If ye love me(Thomas Tallis) - Bass</a>
+            <a href="https://youtu.be/PSPXJkGQW_0" class="video-item" target="_blank">Ave Maria(Schubert, Arr. by Cesar Alejandro Carrillo) - Soprano1</a>
+            <a href="https://youtu.be/bF2ZOD9ITtk" class="video-item" target="_blank">Ave Maria(Schubert, Arr. by Cesar Alejandro Carrillo) - Soprano2</a>
+            <a href="https://youtu.be/lC54Nw3D0j8" class="video-item" target="_blank">Ave Maria(Schubert, Arr. by Cesar Alejandro Carrillo) - Alto1</a>
+            <a href="https://youtu.be/lBz6o6rRl-M" class="video-item" target="_blank">Ave Maria(Schubert, Arr. by Cesar Alejandro Carrillo) - Alto2</a>
+            <a href="https://youtu.be/aOHtgUiupXY" class="video-item" target="_blank">Ave Maria(Schubert, Arr. by Cesar Alejandro Carrillo) - Tenor1</a>
+            <a href="https://youtu.be/1kedxy_wsmc" class="video-item" target="_blank">Ave Maria(Schubert, Arr. by Cesar Alejandro Carrillo) - Tenor2</a>
+            <a href="https://youtu.be/seLtAqmvmKQ" class="video-item" target="_blank">Ave Maria(Schubert, Arr. by Cesar Alejandro Carrillo) - Bass1</a>
+            <a href="https://youtu.be/hrXJpOdK5Cc" class="video-item" target="_blank">Ave Maria(Schubert, Arr. by Cesar Alejandro Carrillo) - Bass2</a>
+            <a href="https://youtu.be/5Ni9mH2vOOo" class="video-item" target="_blank">Cantate Domino(Giuseppe Ottavio Pitoni) - Soprano</a>
+            <a href="https://youtu.be/0LgfELkPXqU" class="video-item" target="_blank">Cantate Domino(Giuseppe Ottavio Pitoni) - Alto</a>
+            <a href="https://youtu.be/bu7xrCOPnKM" class="video-item" target="_blank">Cantate Domino(Giuseppe Ottavio Pitoni) - Tenor</a>
+            <a href="https://youtu.be/P9Gtugpzvds" class="video-item" target="_blank">Cantate Domino(Giuseppe Ottavio Pitoni) - Bass</a>
+        </div>
+    </div>
+
+    <!-- 리스트가 없는 재생목록 샘플 -->
+    <div class="playlist-group" id="pg3">
+        <div class="playlist-header">
+            <a href="https://www.youtube.com/playlist?list=PLi7pTAMBy999BvC89-VEsXDxFLrnh-8D5" class="playlist-link" target="_blank">
+                <span class="playlist-title">📁 특송 NWC</span>
+            </a>
+        </div>
+    </div>
+    <div class="playlist-group" id="pg4">
+        <div class="playlist-header">
+            <a href="https://www.youtube.com/playlist?list=PLi7pTAMBy99-Wd67_E7x81J7_iBtiy5H-" class="playlist-link" target="_blank">
+                <span class="playlist-title">📁 성주간 전례곡</span>
+            </a>
+        </div>
+    </div>
+
+
+    <!-- 재생목록 4 -->
+    <div class="playlist-group" id="pg5">
+        <div class="playlist-header">
+            <a href="https://www.youtube.com/playlist?list=PLi7pTAMBy998jKJDPyzBBCZY4zQpa8HQZ" class="playlist-link" target="_blank">
+                <span class="playlist-title">📁 2025 연주회</span>
+                
+            </a>
+            <button class="toggle-btn" onclick="togglePlaylist('pg5')">
+                <div class="arrow-icon">▼</div>
+            </button>
+        </div>
+        <div class="video-list">
+            <a href="https://youtu.be/W0A1ihLvLyA" class="video-item" target="_blank">2025년 솔리데오 성가대 연주회</a>
+            <a href="https://youtu.be/E2WBGwf56x0" class="video-item" target="_blank">Cantique de Jean Racine</a>
+            <a href="https://youtu.be/1Xq7azTEpf8" class="video-item" target="_blank">A Little Jazz Mass</a>
+            <a href="https://youtu.be/LuY0JhipFe8" class="video-item" target="_blank">Sing Unto God</a>
+            <a href="https://youtu.be/KSt1-7elh-w" class="video-item" target="_blank">Veni, veni Emmanuel</a>
+            <a href="https://youtu.be/kzz1ko4xuP4" class="video-item" target="_blank">Yesterday Once More</a>
+            <a href="https://youtu.be/GkuE68BtKYU" class="video-item" target="_blank">예전엔 미처 몰랐어요</a>
+            <a href="https://youtu.be/zg6ad5LT6sw" class="video-item" target="_blank">못잊어</a>
+            <a href="https://youtu.be/fiuHjcqPWeI" class="video-item" target="_blank">Seasons of Love</a>
+            <a href="https://youtu.be/bVRC4uW1yrQ" class="video-item" target="_blank">경복궁 타령</a>
+            <a href="https://youtu.be/buAm7W62Aio" class="video-item" target="_blank">Irish Blessing</a>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function togglePlaylist(id) {
+        const parent = document.getElementById(id);
+        parent.classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
