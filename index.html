@@ -57,7 +57,7 @@
         .video-item:last-child { border-bottom: none; }
 
         /* 아코디언 활성화 상태 */
-        .active .video-list { max-height: 1200px; }
+        /*.active .video-list { max-height: 1200px; }*/
         .active .arrow-icon { transform: rotate(180deg); }
     </style>
 </head>
@@ -76,6 +76,7 @@
             <!-- 제목을 누르면 링크로 연결 -->
             <a href="https://www.youtube.com/playlist?list=PLi7pTAMBy999zXB1h-oIxUAxKvvOlyHUj" class="playlist-link" target="_blank">
                 <span class="playlist-title">📁 내부공개</span>
+                <span class="playlist-count">재생목록 전체보기 〉</span>
                 
             </a>
             <!-- 화살표를 누르면 아래 리스트 열림 -->
@@ -119,6 +120,7 @@
         <div class="playlist-header">
             <a href="https://www.youtube.com/playlist?list=PLi7pTAMBy99835wbW4Dr7pLRymvgjm5tJ" class="playlist-link" target="_blank">
                 <span class="playlist-title">📁 연습 NWC</span>
+                <span class="playlist-count">재생목록 전체보기 〉</span>
                 
             </a>
             <button class="toggle-btn" onclick="togglePlaylist('pg2')">
@@ -167,6 +169,7 @@
         <div class="playlist-header">
             <a href="https://www.youtube.com/playlist?list=PLi7pTAMBy998jKJDPyzBBCZY4zQpa8HQZ" class="playlist-link" target="_blank">
                 <span class="playlist-title">📁 2025 연주회</span>
+                <span class="playlist-count">재생목록 전체보기 〉</span>
                 
             </a>
             <button class="toggle-btn" onclick="togglePlaylist('pg5')">
@@ -192,10 +195,25 @@
 </div>
 
 <script>
-    function togglePlaylist(id) {
+    /*function togglePlaylist(id) {
         const parent = document.getElementById(id);
         parent.classList.toggle('active');
-    }
+    }*/
+    function togglePlaylist(id) {
+            const parent = document.getElementById(id);
+            const videoList = parent.querySelector('.video-list');
+            
+            // active 클래스 토글
+            parent.classList.toggle('active');
+            
+            if (parent.classList.contains('active')) {
+                // 열릴 때: 콘텐츠의 실제 높이(scrollHeight)를 계산해서 대입 (짤림 방지)
+                videoList.style.maxHeight = videoList.scrollHeight + "px";
+            } else {
+                // 닫힐 때: 다시 0으로 변경
+                videoList.style.maxHeight = "0px";
+            }
+        }
 </script>
 
 </body>
